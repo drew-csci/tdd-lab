@@ -1,0 +1,32 @@
+"""
+Shopping Cart - YOUR TDD IMPLEMENTATION
+
+Instructions:
+1. Open tests/test_shopping_cart.py
+2. Read Exercise 1
+3. Run the test (it will fail - RED)
+4. Come back here and write code to make it pass (GREEN)
+5. Refactor if needed
+6. Move to the next exercise
+
+Remember: Only write enough code to pass the current failing test!
+"""
+
+from src.product import Product
+
+
+class ShoppingCart:
+    """
+    A shopping cart that holds products and calculates totals.
+    
+    You will implement this class using TDD.
+    Start with the tests in tests/test_shopping_cart.py
+    """
+    
+    def __init__(self):
+        """Initialize an empty shopping cart."""
+        # TODO: Exercise 1 - Initialize the cart
+        pass
+    
+    # TODO: Add methods as required by the tests
+    # Remember: Only add a method when a test requires it!
