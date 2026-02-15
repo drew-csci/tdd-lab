@@ -51,4 +51,14 @@ class ShoppingCart:
         return round(total, 2)
 
     def get_quantity(self, product):
-        return self.items.get(product, 0) 
+        return self.items.get(product, 0)
+
+    def remove(self, product, quantity = 1):
+        if product not in self.items:
+            raise ValueError("Product not in cart")
+        self.items[product] -= quantity
+        if self.items[product] <= 0:
+            del self.items[product]
+
+    def clear(self):
+        self.items.clear()
