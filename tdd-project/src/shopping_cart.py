@@ -18,15 +18,24 @@ from src.product import Product
 class ShoppingCart:
     """
     A shopping cart that holds products and calculates totals.
-    
+
     You will implement this class using TDD.
     Start with the tests in tests/test_shopping_cart.py
     """
-    
+
     def __init__(self):
         """Initialize an empty shopping cart."""
-        # TODO: Exercise 1 - Initialize the cart
-        pass
-    
-    # TODO: Add methods as required by the tests
-    # Remember: Only add a method when a test requires it!
+        self.items = {}
+
+    def is_empty(self):
+        """Return True if the cart has no items."""
+        return len(self.items) == 0
+
+    def item_count(self):
+        """Return the total number of items in the cart."""
+        return 0
+
+    def total(self):
+        """Return the total price of all items in the cart."""
+        return 0
+ 
