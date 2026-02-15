@@ -38,4 +38,9 @@ class ShoppingCart:
     def total(self):
         """Return the total price of all items in the cart."""
         return 0
- 
+    
+    def add(self, product):
+        self.items[product] = 1
+
+    def contains(self, product):
+        return product in self.items 
