@@ -25,6 +25,8 @@ class ShoppingCart:
 
     def __init__(self):
         self.items = {}
+        self.discount = 0
+        self.bulk_discount = {}    
 
     def is_empty(self):
         return len(self.items) == 0
@@ -47,8 +49,18 @@ class ShoppingCart:
     def total(self):
         total = 0
         for product, quantity in self.items.items():
-            total += product.price * quantity
-        return round(total, 2)
+            price = product.price
+            if product in self.bulk_discount:
+                buy_qty, free_qty = self.bulk_discount[product]
+                cycle = buy_qty + free_qty
+                full_cycles = quantity // cycle
+                remainder = quantity % cycle
+                paid_items = full_cycles * buy_qty + min(remainder, buy_qty)
+                total += paid_items * price
+            else:
+                total += quantity * price
+        discounted_total = total * (1 - self.discount / 100)
+        return round(discounted_total, 2)
 
     def get_quantity(self, product):
         return self.items.get(product, 0)
@@ -62,3 +74,14 @@ class ShoppingCart:
 
     def clear(self):
         self.items.clear()
+
+    def apply_discount(self, percent):
+        if percent < 0 or percent > 100:
+            raise ValueError("Invalid discount")
+        self.discount = percent
+
+    def remove_discount(self):
+        self.discount = 0
+
+    def set_bulk_discount(self, product, buy_quantity, free_quantity):
+        self.bulk_discount[product] = (buy_quantity, free_quantity)
