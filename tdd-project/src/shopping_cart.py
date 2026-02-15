@@ -33,7 +33,7 @@ class ShoppingCart:
 
     def item_count(self):
         """Return the total number of items in the cart."""
-        return 0
+        return len(self.items)
 
     def total(self):
         """Return the total price of all items in the cart."""
@@ -43,4 +43,10 @@ class ShoppingCart:
         self.items[product] = 1
 
     def contains(self, product):
-        return product in self.items 
+        return product in self.items
+
+    def total(self):
+        total = 0
+        for product, quantity in self.items.items():
+            total += product.price * quantity
+        return round(total, 2) 

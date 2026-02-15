@@ -42,8 +42,7 @@ class TestExercise1_EmptyCart:
         """A newly created cart should have item_count of 0."""
         cart = ShoppingCart()
         assert cart.item_count() == 0
-    
-    @pytest.mark.skip(reason="Exercise 1.3")
+   
     def test_new_cart_has_zero_total(self):
         """A newly created cart should have total of 0."""
         cart = ShoppingCart()
@@ -57,7 +56,6 @@ class TestExercise1_EmptyCart:
 class TestExercise2_AddingProducts:
     """Now let's add products to our cart!"""
     
-    @pytest.mark.skip(reason="Exercise 2.1")
     def test_add_single_product(self):
         """Adding a product should increase item count."""
         cart = ShoppingCart()
@@ -66,7 +64,6 @@ class TestExercise2_AddingProducts:
         assert cart.item_count() == 1
         assert cart.is_empty() == False
     
-    @pytest.mark.skip(reason="Exercise 2.2")
     def test_add_multiple_different_products(self):
         """Adding multiple products should increase item count accordingly."""
         cart = ShoppingCart()
@@ -76,7 +73,6 @@ class TestExercise2_AddingProducts:
         cart.add(banana)
         assert cart.item_count() == 2
     
-    @pytest.mark.skip(reason="Exercise 2.3")
     def test_cart_contains_added_product(self):
         """Cart should be able to check if it contains a product."""
         cart = ShoppingCart()
@@ -94,7 +90,6 @@ class TestExercise2_AddingProducts:
 class TestExercise3_CalculatingTotal:
     """Time to calculate money!"""
     
-    @pytest.mark.skip(reason="Exercise 3.1")
     def test_total_with_single_item(self):
         """Total should equal the price of a single item."""
         cart = ShoppingCart()
@@ -102,7 +97,6 @@ class TestExercise3_CalculatingTotal:
         cart.add(apple)
         assert cart.total() == 1.50
     
-    @pytest.mark.skip(reason="Exercise 3.2")
     def test_total_with_multiple_items(self):
         """Total should be sum of all item prices."""
         cart = ShoppingCart()
@@ -111,7 +105,6 @@ class TestExercise3_CalculatingTotal:
         cart.add(Product("Orange", 2.00))
         assert cart.total() == 4.25
     
-    @pytest.mark.skip(reason="Exercise 3.3")
     def test_total_rounds_to_two_decimal_places(self):
         """Total should be rounded to 2 decimal places (cents)."""
         cart = ShoppingCart()
