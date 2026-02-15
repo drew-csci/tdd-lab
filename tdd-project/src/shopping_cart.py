@@ -24,23 +24,22 @@ class ShoppingCart:
     """
 
     def __init__(self):
-        """Initialize an empty shopping cart."""
         self.items = {}
 
     def is_empty(self):
-        """Return True if the cart has no items."""
         return len(self.items) == 0
 
     def item_count(self):
-        """Return the total number of items in the cart."""
-        return len(self.items)
+        return sum(self.items.values())
 
     def total(self):
-        """Return the total price of all items in the cart."""
         return 0
     
-    def add(self, product):
-        self.items[product] = 1
+    def add(self, product, quantity = 1):
+        if product in self.items:
+            self.items[product] += quantity
+        else:
+            self.items[product] = quantity
 
     def contains(self, product):
         return product in self.items
@@ -49,4 +48,7 @@ class ShoppingCart:
         total = 0
         for product, quantity in self.items.items():
             total += product.price * quantity
-        return round(total, 2) 
+        return round(total, 2)
+
+    def get_quantity(self, product):
+        return self.items.get(product, 0) 
